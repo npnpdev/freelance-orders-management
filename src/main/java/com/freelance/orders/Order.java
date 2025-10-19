@@ -1,4 +1,4 @@
-package org.example;
+package com.freelance.orders;
 
 import lombok.*;
 
