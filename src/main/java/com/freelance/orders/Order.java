@@ -4,6 +4,11 @@ import lombok.*;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import jakarta.persistence.*;
+import java.util.UUID;
+
+@Entity
+@Table(name = "orders")
 
 @Getter
 @Setter
@@ -14,14 +19,22 @@ import java.time.LocalDate;
 @ToString(exclude = "orderType")
 public class Order implements Serializable, Comparable<Order> {
 
+    @Id
+    @Builder.Default
+    private UUID id = UUID.randomUUID();
+
+    @Column(name = "client_name", nullable = false)
     private String clientName;
 
     private String description;
 
     private LocalDate deadline;
 
+    @Column(name = "estimated_hours")
     private Integer estimatedHours;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_type_id", nullable = false)
     private OrderType orderType;
 
     public OrderDto toDto() {
